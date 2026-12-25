@@ -1,0 +1,804 @@
+version: "v0.4"
+
+project:
+  name: Finite-Field Nullity Distributions of Cospectral Trees
+  description: >-
+    On a finite simple tree, add a uniformly random diagonal over a finite
+    field to its adjacency matrix. One adjacency spectrum can support
+    exponentially many distinct nullity-one counts on subcubic trees.
+    Each of these counts has many nonisomorphic realizations with identical
+    laws. Two further trees in the same spectrum are far in total variation
+    from all the encoded laws. A uniform rooted plane tree typically lies
+    midway along a chain of cospectral trees in strict stochastic order.
+  authors: [Jin Xu]
+  responsible_maintainers: [Jin Xu]
+  license: MIT
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C50, 05C31, 15B33]
+sources:
+  - title: Finite-Field Nullity Distributions of Cospectral Trees
+    type: article
+    id: 10.5281/zenodo.25619329
+    location: https://doi.org/10.5281/zenodo.25619329
+    relationship: formalizes
+    authors: [Jin Xu]
+    note: The v1 preprint includes attribution to earlier work and an archive of the proofs.
+status:
+  scope: >-
+    The 185 targets cover the 24 mathematical groups in the accompanying
+    preprint archive. These include both main theorems, the alternative
+    construction, the shorter pair, probability estimates, the invertibility
+    specialization, the interlace identity, the examples and supporting lemmas.
+    All fields are quantified after the choices of combinatorial witnesses.
+    Convergence rates in total variation are for fixed fields.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex was used for literature searches, proposing constructions,
+        developing mathematical arguments, writing Lean proofs and Python tests,
+        drafting and revising the text and diagram, preparing modules and
+        extracting the challenge statements. The proofs use Lean 4.37.1 with Mathlib.
+  notes: Jin Xu checked and reviewed the work and takes responsibility for its contents.
+fidelity:
+  divergences: >-
+    The statements are grouped by their role in the preprint. Trees are built
+    by linking roots, with an equivalence to a prescribed finite rooted tree
+    in the representation theorem. The index of the set of plane trees is one
+    less than the vertex count. The fixed-field diagonal probability space and
+    the uniform plane tree space are distinct. Historical attributions, the open
+    question, and independent test scripts are outside the theorem comparison.
+review:
+  status: agent-reviewed
+  notes: Mechanical comparison concerns the encoded statements. No journal peer review is claimed.
+alignment:
+  namespace: Nullity
+  statements:
+    - source: "T4 Thm 1, parts 1-2, n=22L / T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.subcubic_family
+      module: Nullity.Main
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10 / T9 Thm 2, sampling statement and §6 final proof"
+      lean: Nullity.Tree.typical_chain
+      module: Nullity.Main
+      status: proved
+    - source: "A11 §5 A common distance estimate"
+      lean: Nullity.Concentration.lower
+      module: Nullity.Concentration
+      status: proved
+    - source: "A11 §5 A common distance estimate"
+      lean: Nullity.Concentration.mgf
+      module: Nullity.Concentration
+      status: proved
+    - source: "A11 §5 A common distance estimate"
+      lean: Nullity.Concentration.upper
+      module: Nullity.Concentration
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.Stat.boundary_join
+      module: Nullity.Induced
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.Stat.exponent_boundary
+      module: Nullity.Induced
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.Stat.join_size
+      module: Nullity.Induced
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.stat_nullity
+      module: Nullity.Induced
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.stat_rank
+      module: Nullity.Induced
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.Induced.stat_sizes
+      module: Nullity.Induced
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.Iso.refl
+      module: Nullity.Multiplicity
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.Iso.symm
+      module: Nullity.Multiplicity
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.Iso.trans
+      module: Nullity.Multiplicity
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.RootIso.child
+      module: Nullity.Rooted
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.RootIso.size_eq
+      module: Nullity.Branches
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.RootIso.symm
+      module: Nullity.Branches
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.active_eq_of_delete
+      module: Nullity.Identities
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.active_eval_bounds
+      module: Nullity.Mean
+      status: proved
+    - source: "T1 Thm 6 / A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.active_nonneg
+      module: Nullity.Dominance
+      status: proved
+    - source: "A10 §5 Lemma 9 and (13) / A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.activity_bounds
+      module: Nullity.Chain
+      status: proved
+    - source: "A10 §5 Lemma 9 and (13) / A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.activity_link
+      module: Nullity.Chain
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.adjacency_charpoly
+      module: Nullity.Spectrum
+      status: proved
+    - source: "T1 Thm 6"
+      lean: Nullity.Tree.attachment
+      module: Nullity.Dominance
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.back_law
+      module: Nullity.Back
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.back_rooted
+      module: Nullity.Back
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.back_size
+      module: Nullity.Back
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.back_spec
+      module: Nullity.Back
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10 / T9 Thm 2, sampling statement and §6 final proof"
+      lean: Nullity.Tree.band_of_copies
+      module: Nullity.Band
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.branchLaw_link
+      module: Nullity.Identities
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.cap_size
+      module: Nullity.Back
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.card_V
+      module: Nullity.Spectrum
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof / A13 §6 weighted enumeration"
+      lean: Nullity.Tree.card_plane
+      module: Nullity.Plane
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.card_vertices
+      module: Nullity.Branches
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Tree.cell_size
+      module: Nullity.Limbs
+      status: proved
+    - source: "T5 §5 A shorter pair, mean / A10 §5 Lemma 9 and (13)"
+      lean: Nullity.Tree.chainIdentity
+      module: Nullity.Chain
+      status: proved
+    - source: "T5 §5 A shorter pair, mean"
+      lean: Nullity.Tree.chain_degree
+      module: Nullity.Degree
+      status: proved
+    - source: "T5 §5 A shorter pair, mean"
+      lean: Nullity.Tree.chain_gap_four_ninths
+      module: Nullity.Chain
+      status: proved
+    - source: "T5 §5 A shorter pair, mean"
+      lean: Nullity.Tree.chain_size
+      module: Nullity.Chain
+      status: proved
+    - source: "T5 §5 A shorter pair, mean"
+      lean: Nullity.Tree.chain_spec
+      module: Nullity.Chain
+      status: proved
+    - source: "T6 §5 A shorter pair, total variation"
+      lean: Nullity.Tree.chain_tv
+      module: Nullity.Subcubic
+      status: proved
+    - source: "A10 §5 Lemma 9 and (13) / A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.corrected_mean_link
+      module: Nullity.Mean
+      status: proved
+    - source: "T1 Thm 6 / T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.cumulative_count
+      module: Nullity.Dominance
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.degree_of_fits
+      module: Nullity.Degree
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.deleteLaw_eq
+      module: Nullity.Identities
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.delete_root_charpoly
+      module: Nullity.Spectrum
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Tree.deletion_bound
+      module: Nullity.Signal
+      status: proved
+    - source: "A11 §5 A common distance estimate"
+      lean: Nullity.Tree.dim_lipschitz
+      module: Nullity.Lipschitz
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.distribution_eq
+      module: Nullity.Dominance
+      status: proved
+    - source: "A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.exp_rate_limit
+      module: Nullity.Rates
+      status: proved
+    - source: "T5 §5 A shorter pair, mean / T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.expect_dim
+      module: Nullity.Expectation
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.exponent_eq_finrank
+      module: Nullity.Kernel
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.extreme_degree
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.extreme_means
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.extreme_size
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.extreme_spectrum
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T7 Thm 1, part 3, §5 / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.extreme_tv
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.family_cospectral
+      module: Nullity.Family
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L / T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.family_count
+      module: Nullity.Family
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.family_distribution_iff
+      module: Nullity.Family
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.family_exponential
+      module: Nullity.Exponential
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.family_law
+      module: Nullity.Family
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.family_multiplicity
+      module: Nullity.Family
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.family_separation
+      module: Nullity.Family
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.family_size
+      module: Nullity.Family
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.field_size
+      module: Nullity.Dominance
+      status: proved
+    - source: "T1 Thm 6"
+      lean: Nullity.Tree.flow_sign
+      module: Nullity.Dominance
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.front_back_degree
+      module: Nullity.DegreePath
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.front_back_rooted
+      module: Nullity.Readout
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.front_back_size
+      module: Nullity.Readout
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Tree.front_coeff
+      module: Nullity.Tail
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L / A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Tree.front_separates
+      module: Nullity.Split
+      status: proved
+    - source: "T5 §5 A shorter pair, mean / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.gap_pos
+      module: Nullity.Mean
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.graph_adjacency
+      module: Nullity.Spectrum
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.graph_isTree
+      module: Nullity.Spectrum
+      status: proved
+    - source: "A13 §6 weighted enumeration"
+      lean: Nullity.Tree.in_pool
+      module: Nullity.Plane
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.iso_distribution
+      module: Nullity.Unrooted
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.kernel_interlace
+      module: Nullity.Interlace
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.law_const
+      module: Nullity.Split
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.law_eq_sums
+      module: Nullity.Aggregate
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.law_eval_one
+      module: Nullity.Mean
+      status: proved
+    - source: "A2 §2 Prop 4"
+      lean: Nullity.Tree.law_interlace
+      module: Nullity.Interlace
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.law_zero_bounds
+      module: Nullity.Signal
+      status: proved
+    - source: "A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.linear_scale
+      module: Nullity.Rates
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.many_unrooted
+      module: Nullity.Multiplicity
+      status: proved
+    - source: "A13 §6 weighted enumeration"
+      lean: Nullity.Tree.mass_pos
+      module: Nullity.Plane
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof / A13 §6 weighted enumeration"
+      lean: Nullity.Tree.mem_plane
+      module: Nullity.Plane
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof / A13 §6 weighted enumeration"
+      lean: Nullity.Tree.missed_bound
+      module: Nullity.Typical
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.mixed_law
+      module: Nullity.Multiply
+      status: proved
+    - source: "T3 Thm 1, final sentence (part 2), n=21L"
+      lean: Nullity.Tree.mixed_rooted
+      module: Nullity.Multiply
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.mixed_size
+      module: Nullity.Multiply
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.mixed_spec
+      module: Nullity.Multiply
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.ones_bits
+      module: Nullity.Endpoints
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.ordered_prefix
+      module: Nullity.Endpoints
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathC_step
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathChi_one
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathChi_step
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathP_one
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathP_step
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathU_one
+      module: Nullity.Identities
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.pathU_step
+      module: Nullity.Identities
+      status: proved
+    - source: "T6 §5 A shorter pair, total variation"
+      lean: Nullity.Tree.prob_bounds
+      module: Nullity.Variation
+      status: proved
+    - source: "A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.rate_bound
+      module: Nullity.Rates
+      status: proved
+    - source: "A3 §2, §3 (5)"
+      lean: Nullity.Tree.represent
+      module: Nullity.Representation
+      status: proved
+    - source: "A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.rise_mean_formula
+      module: Nullity.Fringe
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rise_order
+      module: Nullity.Fringe
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rise_shape
+      module: Nullity.Fringe
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rising_pair
+      module: Nullity.Band
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rising_real_tails
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rising_strict
+      module: Nullity.Unrooted
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.rising_tails
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10 / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.rising_tv
+      module: Nullity.Band
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.same_unrooted
+      module: Nullity.Figure
+      status: proved
+    - source: "A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.scale_activity
+      module: Nullity.Chain
+      status: proved
+    - source: "A13 §6 weighted enumeration"
+      lean: Nullity.Tree.scarce_bound
+      module: Nullity.Typical
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.sch_E_two
+      module: Nullity.Identities
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_delete
+      module: Nullity.Identities
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_deletion_distinct
+      module: Nullity.Figure
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_figure
+      module: Nullity.Figure
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_law
+      module: Nullity.Limbs
+      status: proved
+    - source: "A5 §3 Lemma 5, path calculations"
+      lean: Nullity.Tree.sch_products
+      module: Nullity.Identities
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_size
+      module: Nullity.Limbs
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.sch_spec
+      module: Nullity.Limbs
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Tree.shrub_change
+      module: Nullity.Split
+      status: proved
+    - source: "A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.shrub_corr
+      module: Nullity.Chain
+      status: proved
+    - source: "A6 Table 1"
+      lean: Nullity.Tree.shrub_examples
+      module: Nullity.Exponential
+      status: proved
+    - source: "A10 §5 Lemma 9 and (13) / A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.shrub_mean_sub
+      module: Nullity.Mean
+      status: proved
+    - source: "A6 Table 1"
+      lean: Nullity.Tree.shrub_size
+      module: Nullity.Mean
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.signal_injective
+      module: Nullity.Signal
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.signal_size
+      module: Nullity.Signal
+      status: proved
+    - source: "T2 Thm 1, final sentence (part 1), n=21L"
+      lean: Nullity.Tree.signal_spec
+      module: Nullity.Signal
+      status: proved
+    - source: "T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.spec_const
+      module: Nullity.Split
+      status: proved
+    - source: "A0 Abstract and §1, Bacher specialization"
+      lean: Nullity.Tree.spectral_zero
+      module: Nullity.Zero
+      status: proved
+    - source: "A0 Abstract and §1, Bacher specialization"
+      lean: Nullity.Tree.spectral_zero_probability
+      module: Nullity.Zero
+      status: proved
+    - source: "A7 §4 Lemma 7"
+      lean: Nullity.Tree.spine_coeff
+      module: Nullity.Spine
+      status: proved
+    - source: "A7 §4 Lemma 7"
+      lean: Nullity.Tree.spine_size
+      module: Nullity.Spine
+      status: proved
+    - source: "A7 §4 Lemma 7"
+      lean: Nullity.Tree.spine_spec
+      module: Nullity.Spine
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_cospectral
+      module: Nullity.Split
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_counts
+      module: Nullity.Split
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_degree
+      module: Nullity.Split
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_exponential
+      module: Nullity.Split
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_multiplicity
+      module: Nullity.Split
+      status: proved
+    - source: "T4 Thm 1, parts 1-2, n=22L"
+      lean: Nullity.Tree.split_size
+      module: Nullity.Split
+      status: proved
+    - source: "T1 Thm 6"
+      lean: Nullity.Tree.stochastic_switch
+      module: Nullity.Dominance
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.sumLaw_eq_kernel
+      module: Nullity.Kernel
+      status: proved
+    - source: "T1 Thm 6 / A6 Table 1"
+      lean: Nullity.Tree.switch_tails
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T1 Thm 6 / T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.tail_ceil
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T1 Thm 6 / T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.tail_count
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T6 §5 A shorter pair, total variation / T7 Thm 1, part 3, §5"
+      lean: Nullity.Tree.tail_separation
+      module: Nullity.Separation
+      status: proved
+    - source: "A13 §6 weighted enumeration"
+      lean: Nullity.Tree.total_bound
+      module: Nullity.Plane
+      status: proved
+    - source: "A13 §6 weighted enumeration"
+      lean: Nullity.Tree.total_step
+      module: Nullity.Plane
+      status: proved
+    - source: "T6 §5 A shorter pair, total variation / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.tv_bounds
+      module: Nullity.Variation
+      status: proved
+    - source: "T6 §5 A shorter pair, total variation / T7 Thm 1, part 3, §5 / T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.tv_symmetric
+      module: Nullity.Conclusions
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_deleteLaw
+      module: Nullity.Identities
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_deletion_equivalent
+      module: Nullity.Figure
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_figure
+      module: Nullity.Figure
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_law
+      module: Nullity.Limbs
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_size
+      module: Nullity.Limbs
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_spec
+      module: Nullity.Limbs
+      status: proved
+    - source: "A4 §1, §3 Figure 1, Lemma 5, (6)-(7)"
+      lean: Nullity.Tree.twin_unique
+      module: Nullity.Multiply
+      status: proved
+    - source: "A12 §5 (11)-(12), §6 Lemma 10"
+      lean: Nullity.Tree.two_neighbours
+      module: Nullity.Unrooted
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof"
+      lean: Nullity.Tree.typical_bound
+      module: Nullity.Typical
+      status: proved
+    - source: "A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.typical_limit
+      module: Nullity.Typical
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof"
+      lean: Nullity.Tree.typical_middle
+      module: Nullity.Rates
+      status: proved
+    - source: "T9 Thm 2, sampling statement and §6 final proof / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.uniform_ends
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T7 Thm 1, part 3, §5 / A14 Abstract and §1 after Thm 2"
+      lean: Nullity.Tree.uniform_extremes
+      module: Nullity.Conclusions
+      status: proved
+    - source: "T8 Thm 2, chain inequalities and Lemma 10"
+      lean: Nullity.Tree.walks
+      module: Nullity.Fringe
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.weight_combine
+      module: Nullity.Kernel
+      status: proved
+    - source: "A1 §2 Lemma 3, (1)-(3)"
+      lean: Nullity.Tree.weight_sum
+      module: Nullity.Kernel
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.F_one
+      module: Nullity.Continuant
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.F_pos
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.F_step
+      module: Nullity.Continuant
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.F_zero
+      module: Nullity.Continuant
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.W_gap
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.W_sub
+      module: Nullity.Weights
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Weights.bits_after
+      module: Nullity.Bits
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Weights.bits_pair
+      module: Nullity.Bits
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Weights.bits_sum
+      module: Nullity.Bits
+      status: proved
+    - source: "A9 §4 proof of Thm 1, parts 1-2"
+      lean: Nullity.Weights.encode2_injective
+      module: Nullity.TwoWeights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.encode_injective
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.gap_double
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.gap_pos
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.grow_four
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.split_part
+      module: Nullity.Weights
+      status: proved
+    - source: "A8 §4 Lemma 8"
+      lean: Nullity.Weights.tail_lt
+      module: Nullity.Weights
+      status: proved

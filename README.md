@@ -1,9 +1,16 @@
 # Finite-Field Nullity Distributions of Cospectral Trees
 
-Lean proofs for [Jin Xu, preprint v1](https://doi.org/10.5281/zenodo.25619329).
+Lean proofs for [Jin Xu, preprint v2](https://doi.org/10.5281/zenodo.25620036).
 [The record identifiers](paper-release.json) refer to the paper and its
 reproduction archive. This repository contains only the proof snapshot
 and verification material, under the [MIT license](LICENSE).
+
+Version 2 clarifies the exposition and retains all the mathematical results.
+The Lean files, dependency pins and comparison targets are byte-for-byte
+identical to the [original proof snapshot](https://github.com/XenoAmess/cospectral-tree-nullity-palomar/tree/e4c354e4e11e7c9a4fe2530188bca629916488c6).
+The historical DOI in the comment in Challenge.lean identifies the source
+of those statements. The [alignment table](formalization.yaml) identifies
+the current preprint version.
 
 ## Reading the proofs
 
@@ -25,7 +32,7 @@ The [alignment table](formalization.yaml) maps 185 targets to the 24 groups
 in the preprint archive. Among them are [the representation of arbitrary
 finite rooted trees](Nullity/Representation.lean), [the labelled examples](Nullity/Figure.lean)
 and [the zero-nullity specialization](Nullity/Zero.lean) credited to Bacher.
-The comparison excludes the literature survey, the concluding open problem,
+The comparison excludes the literature survey, the two open questions,
 independent Python tests and seven earlier auxiliary results on bouquets.
 
 ## Verification

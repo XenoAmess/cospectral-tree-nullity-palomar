@@ -21,11 +21,11 @@ classification:
 sources:
   - title: Finite-Field Nullity Distributions of Cospectral Trees
     type: article
-    id: 10.5281/zenodo.25619329
-    location: https://doi.org/10.5281/zenodo.25619329
+    id: 10.5281/zenodo.25620036
+    location: https://doi.org/10.5281/zenodo.25620036
     relationship: formalizes
     authors: [Jin Xu]
-    note: The v1 preprint includes attribution to earlier work and an archive of the proofs.
+    note: The v2 preprint includes attribution to earlier work and an archive of the proofs.
 status:
   scope: >-
     The 185 targets cover the 24 mathematical groups in the accompanying
